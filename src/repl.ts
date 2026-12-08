@@ -1,4 +1,5 @@
 import { createInterface } from "readline";
+import { getCommands } from "./command_registry.js";
 
 
 
@@ -14,12 +15,23 @@ export function startREPL() {
         process.stdout,
     )
     rl.prompt();
-    rl.on("line", (input) => {
+    
+    rl.on("line", (input: string) => {
         let parsedInput = cleanInput(input);
-        if (!parsedInput) {
+        if (parsedInput.length === 0) {
+            console.log("Enter a command.");
+            return;
+        }
+        const commands = getCommands()[parsedInput[0]];
+        if (commands) {
+            try {
+                commands.callback(getCommands());
+            } catch (err) {
+                console.log(err);
+            }
             rl.prompt();
         } else {
-            console.log(`Your command was: ${parsedInput[0]}`);
+            console.log("Unknown command");
             rl.prompt();
         }
     })
