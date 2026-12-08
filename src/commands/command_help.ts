@@ -1,7 +1,7 @@
-import { getCommands } from "./command_registry.js";
+import { State } from "./state.js";
 
-export function printHelp() {
-    let commands = getCommands();
+export function printHelp(state: State) {
+    let commands = state.commands;
     console.log("Welcome to the Pokedex!");
     console.log("Usage:\n");
     

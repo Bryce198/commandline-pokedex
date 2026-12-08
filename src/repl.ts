@@ -1,6 +1,5 @@
-import { createInterface } from "readline";
-import { getCommands } from "./command_registry.js";
-
+import { getCommands } from "./commands/command_registry.js";
+import { State, initState } from "./commands/state.js";
 
 
 export function cleanInput(input: string): string[] {
@@ -9,30 +8,28 @@ export function cleanInput(input: string): string[] {
     return newList;
 }
 
-export function startREPL() {
-   const rl = createInterface(
-        process.stdin,
-        process.stdout,
-    )
-    rl.prompt();
+export function startREPL(state: State) {
+    state.readline.prompt();
     
-    rl.on("line", (input: string) => {
+    state.readline.on("line", (input: string) => {
         let parsedInput = cleanInput(input);
         if (parsedInput.length === 0) {
             console.log("Enter a command.");
+            state.readline.prompt();
             return;
         }
-        const commands = getCommands()[parsedInput[0]];
-        if (commands) {
+        const command = state.commands[parsedInput[0]];
+        if (command) {
             try {
-                commands.callback(getCommands());
+                command.callback(state);
+                
             } catch (err) {
                 console.log(err);
             }
-            rl.prompt();
+            state.readline.prompt();
         } else {
             console.log("Unknown command");
-            rl.prompt();
+            state.readline.prompt();
         }
     })
 }

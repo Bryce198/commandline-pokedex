@@ -1,7 +1,9 @@
+import { initState } from "./commands/state.js";
 import { startREPL } from "./repl.js"
 
 function main() {
-    startREPL();
+    const state = initState();
+    startREPL(state);
 }
 
 main();
