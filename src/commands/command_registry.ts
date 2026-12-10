@@ -1,6 +1,6 @@
 import { commandExit } from "./command_exit.js";
 import { printHelp } from "./command_help.js";
-import { map } from "./command_map.js";
+import { map, mapb } from "./command_map.js";
 import { CLICommand } from "./state.js";
 
 export function getCommands(): Record<string, CLICommand> {
@@ -17,8 +17,13 @@ export function getCommands(): Record<string, CLICommand> {
         },
         map: {
             name: "map",
-            description: "Prints the map the the screen.",
+            description: "Prints a list of locations to the screen.",
             callback: map,
+        },
+        mapb: {
+            name: "mapb",
+            description: "Prints a the previous list of locations to the screen.",
+            callback: mapb,
         },
     };
 }

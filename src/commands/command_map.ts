@@ -10,3 +10,14 @@ export async function map(state: State) {
         console.log(`${page.name}`);
     }
 }
+
+export async function mapb(state: State) {
+    const locations = await state.pokeapi.fetchLocations(state.prevLocationsURL);
+
+    state.nextLocationsURL = locations.next;
+    state.prevLocationsURL = locations.previous;
+
+    for (const page of locations.results) {
+        console.log(`${page.name}`);
+    }
+}
