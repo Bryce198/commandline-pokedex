@@ -1,9 +1,14 @@
 import { initState } from "./commands/state.js";
 import { startREPL } from "./repl.js"
 
-function main() {
+async function main() {
     const state = initState();
-    startREPL(state);
+    try {
+        await startREPL(state);
+    } catch (err) {
+        console.log("Request was not successful");
+        return;
+    }
 }
 
 main();

@@ -8,10 +8,10 @@ export function cleanInput(input: string): string[] {
     return newList;
 }
 
-export function startREPL(state: State) {
+export async function startREPL(state: State) {
     state.readline.prompt();
     
-    state.readline.on("line", (input: string) => {
+    state.readline.on("line", async (input: string) => {
         let parsedInput = cleanInput(input);
         if (parsedInput.length === 0) {
             console.log("Enter a command.");
@@ -21,15 +21,13 @@ export function startREPL(state: State) {
         const command = state.commands[parsedInput[0]];
         if (command) {
             try {
-                command.callback(state);
-                
+                await command.callback(state); 
             } catch (err) {
                 console.log(err);
             }
-            state.readline.prompt();
         } else {
             console.log("Unknown command");
-            state.readline.prompt();
         }
+        state.readline.prompt();
     })
 }

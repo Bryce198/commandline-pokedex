@@ -1,5 +1,6 @@
 import { commandExit } from "./command_exit.js";
 import { printHelp } from "./command_help.js";
+import { map } from "./command_map.js";
 import { CLICommand } from "./state.js";
 
 export function getCommands(): Record<string, CLICommand> {
@@ -11,8 +12,13 @@ export function getCommands(): Record<string, CLICommand> {
         },
         help: {
             name: "help",
-            description: "Prints the help message",
+            description: "Displays the help message",
             callback: printHelp,
+        },
+        map: {
+            name: "map",
+            description: "Prints the map the the screen.",
+            callback: map,
         },
     };
 }

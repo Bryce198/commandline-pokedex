@@ -1,6 +1,6 @@
 import { State } from "./state.js";
 
-export function printHelp(state: State) {
+export async function printHelp(state: State) {
     let commands = state.commands;
     console.log("Welcome to the Pokedex!");
     console.log("Usage:\n");
