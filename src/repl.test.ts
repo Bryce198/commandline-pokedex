@@ -23,7 +23,7 @@ describe.each([
     expected: ["just", "saying"]
   }
   // TODO: more test cases here
-])("cleanInput($input)", ({ input, expected }) => {
+])(`cleanInput($input)`, ({ input, expected }) => {
   test(`Expected: ${expected}`, () => {
     // TODO: call cleanInput with the input here
     let actual = cleanInput(input);
