@@ -22,7 +22,7 @@ export function initState(): State {
         process.stdout,
     );
     
-    const pokeApi: PokeAPI = new PokeAPI();
+    const pokeApi: PokeAPI = new PokeAPI(300_000);
 
     const state: State = {
         readline: rl,

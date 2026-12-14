@@ -47,7 +47,7 @@ describe.each([
     },
 ])("Cache Test", ({input, expected}) => {
     test(`Expected: ${expected}`, () => {
-        const cache = new Cache();
+        const cache = new Cache(5000);
 
         cache.add(input.key, input.value);
 
