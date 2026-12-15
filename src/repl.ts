@@ -19,11 +19,11 @@ export async function startREPL(state: State) {
         }
         
         const command = state.commands[parsedInput[0]];
-        const location = parsedInput[1];
+        const args = parsedInput[1];
 
         if (command) {
             try {
-                await command.callback(state, location); 
+                await command.callback(state, args); 
             } catch (err) {
                 console.log(err);
             }

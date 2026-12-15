@@ -43,6 +43,7 @@ export class PokeAPI {
 
         if (cacheReturn) {
             console.log("Cache hit:", url);
+            return cacheReturn as Location;
         }
 
         console.log("Fetching from network:", url);
@@ -54,9 +55,36 @@ export class PokeAPI {
         if (!response.ok) {
             throw new Error(`Request Failed: ${response.status} ${response.statusText}`);
         }
-        
+
         const data = await response.json();
+        this.cache.add(url, data);
+
         return data as Location;
+    }
+
+    async fetchPokemon(pokemonName: string): Promise<Pokemon> {
+        const url = `${PokeAPI.baseURL}/pokemon/${pokemonName}/`;
+        const cacheReturn = this.cache.get(url);
+
+        if (cacheReturn) {
+            console.log("Cache hit:", url);
+            return cacheReturn as Pokemon;
+        }
+
+        console.log("Fetching from network:", url);
+
+        const response = await fetch(url, {
+            method: "GET",
+        });
+
+        if (!response.ok) {
+            throw new Error(`Request failed: ${response.status} ${response.statusText}`);
+        }
+
+        const data = await response.json();
+        this.cache.add(url, data);
+
+        return data as Pokemon;
     }
 
     closeCache() {
