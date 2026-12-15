@@ -11,33 +11,49 @@ export class PokeAPI {
     async fetchLocations(pageURL?: string): Promise<ShallowLocations> {
         const url = pageURL? pageURL : `${PokeAPI.baseURL}/location-area/`;
         const cacheReturn = this.cache.get(url);
+        
         if (cacheReturn !== undefined) {
             console.log("Cache hit:", url);
             return cacheReturn as ShallowLocations;
         }
+        
         console.log("Fetching from network:", url);
+        
         const response = await fetch(url, {
             method: "GET",
         });
+        
         if (!response.ok) {
             throw new Error(`Request Failed: ${response.status} ${response.statusText}`);
         }
+        
         const data = await response.json();
         this.cache.add(url, data)
-        return data;
+        
+        return data as ShallowLocations;
         
     }
 
     async fetchLocation(locationName: string): Promise<Location> {
         const url = `${PokeAPI.baseURL}/location-area/${locationName}/`;
+        const cacheReturn = this.cache.get(url);
+
+        if (cacheReturn) {
+            console.log("Cache hit:", url);
+        }
+
+        console.log("Fetching from network:", url);
+        
         const response = await fetch(url, {
             method: "GET",
         });
+        
         if (!response.ok) {
             throw new Error(`Request Failed: ${response.status} ${response.statusText}`);
         }
+        
         const data = await response.json();
-        return data;
+        return data as Location;
     }
 
     closeCache() {

@@ -2,6 +2,7 @@ import { commandExit } from "./command_exit.js";
 import { printHelp } from "./command_help.js";
 import { map, mapb } from "./command_map.js";
 import { CLICommand } from "./state.js";
+import { explore } from "./command_explore.js";
 
 export function getCommands(): Record<string, CLICommand> {
     return {
@@ -24,6 +25,11 @@ export function getCommands(): Record<string, CLICommand> {
             name: "mapb",
             description: "Prints a the previous list of locations to the screen.",
             callback: mapb,
+        },
+        explore: {
+            name: "explore",
+            description: "Prints a list of pokemon that can be found in an area.",
+            callback: explore,
         },
     };
 }

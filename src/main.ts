@@ -6,7 +6,7 @@ async function main() {
     try {
         await startREPL(state);
     } catch (err) {
-        console.log("Request was not successful");
+        console.log("Request was not successful:", err);
         return;
     }
 }

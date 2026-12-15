@@ -1,5 +1,4 @@
-import { getCommands } from "./commands/command_registry.js";
-import { State, initState } from "./commands/state.js";
+import { State } from "./commands/state.js";
 
 
 export function cleanInput(input: string): string[] {
@@ -18,10 +17,13 @@ export async function startREPL(state: State) {
             state.readline.prompt();
             return;
         }
+        
         const command = state.commands[parsedInput[0]];
+        const location = parsedInput[1];
+
         if (command) {
             try {
-                await command.callback(state); 
+                await command.callback(state, location); 
             } catch (err) {
                 console.log(err);
             }
